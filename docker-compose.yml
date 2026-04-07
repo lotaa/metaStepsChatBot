@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  artstudy-bot:
+    build: .
+    container_name: artstudy-bot
+    restart: unless-stopped
+    env_file:
+      - .env                  # Create this from .env.example — never commit it!
+    environment:
+      - LOG_LEVEL=INFO
+    # No ports needed — bot uses outbound long-polling, not inbound webhooks
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
